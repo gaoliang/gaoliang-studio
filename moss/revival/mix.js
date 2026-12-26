@@ -1,0 +1,6 @@
+const fs=require('node:fs')
+const wav=n=>fs.readFileSync(__dirname+'/'+n+'/dew.wav')
+const a=wav('01'), b=wav('02'),out=Buffer.from(a)
+if(a.length!==b.length)throw Error('length')
+for(let i=44;i<a.length;i+=2)out.writeInt16LE(Math.round(.58*a.readInt16LE(i)+.42*b.readInt16LE(i)),i)
+fs.writeFileSync(__dirname+'/pair/dew.wav',out)
